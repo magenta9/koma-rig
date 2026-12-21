@@ -23,13 +23,14 @@ dist/
 # Jupyter / Colab notebooks checkpoints
 .ipynb_checkpoints/
 
-# Model weights & local media outputs
+# Model weights & local production outputs
 *.safetensors
 *.ckpt
 *.gguf
 *.pt
 *.pth
 *.onnx
+projects/
 out/
 renders/
 tmp/

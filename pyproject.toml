@@ -1,0 +1,12 @@
+[project]
+name = "koma-rig"
+version = "0.1.0"
+description = "Local-first AI video production workstation"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.0",
+    "opencv-python-headless>=4.10",
+    "skia-python>=87.6",
+    "uharfbuzz>=0.45",
+]

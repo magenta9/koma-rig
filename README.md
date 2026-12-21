@@ -37,3 +37,8 @@ flowchart LR
 - [`video`](.agents/skills/video/SKILL.md)（来自 [`smixs/visual-skills`](https://github.com/smixs/visual-skills)）：本地导演阐述、14 维分镜表、观众留存检查与多模型视频 Prompt 编译。
 - [`image`](.agents/skills/image/SKILL.md)（来自 [`smixs/visual-skills`](https://github.com/smixs/visual-skills)）：角色资产表、多宫格故事板、分镜关键帧与参考图视觉风格提取。
 - [`cinetic-studio`](.agents/skills/cinetic-studio/SKILL.md)（来自 [`Leonxlnx/cinetic`](https://github.com/Leonxlnx/cinetic)）：代码驱动动态设计、精确排版动画、合成特效与音画节奏质检。
+
+## 工作区规范与环境
+
+- **本地依赖**：需安装 `uv` 与 `ffmpeg`（含 `libx264`、`ffprobe`），执行 `uv sync` 初始化 Python 3.12 工作站环境，通过 `uv run python ...` 运行动效与质检脚本。
+- **作品隔离**：所有具体视频项目存放在 `projects/<slug>/`（已加入 `.gitignore`，不进入仓库版本控制）；目录结构与多 Skill 产物交接约定见 [`AGENTS.md`](AGENTS.md)。
