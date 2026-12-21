@@ -1,0 +1,35 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / TypeScript
+node_modules/
+dist/
+.turbo/
+
+# Jupyter / Colab notebooks checkpoints
+.ipynb_checkpoints/
+
+# Model weights & local media outputs
+*.safetensors
+*.ckpt
+*.gguf
+*.pt
+*.pth
+*.onnx
+out/
+renders/
+tmp/
