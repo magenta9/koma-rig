@@ -274,6 +274,7 @@ def build_shot_segment(
     gain_db = compute_gain_db(clip_path, shot, default_target_lufs=-18.0)
 
     inputs = ["-i", str(clip_path)]
+    next_input_idx = 1
     filter_parts: list[str] = []
 
     # Video base
@@ -296,7 +297,8 @@ def build_shot_segment(
         for c_i, cap in enumerate(shot["captions"], start=1):
             png = overlay_dir / f"cap_{shot['id']}_{c_i}.png"
             render_caption_png(cap["text"], w, h, png)
-            in_idx = len(inputs) // 2
+            in_idx = next_input_idx
+            next_input_idx += 1
             inputs.extend(["-loop", "1", "-t", f"{exact_dur:.3f}", "-i", str(png)])
             st = max(0.0, float(cap["start"]))
             en = min(exact_dur, float(cap["end"]))
@@ -335,7 +337,8 @@ def build_shot_segment(
     )
 
     if use_vo:
-        vo_in_idx = len(inputs) // 2
+        vo_in_idx = next_input_idx
+        next_input_idx += 1
         inputs.extend(["-i", str(vo_path)])
         vo_target = float(vo_cfg.get("target_lufs", -15.5))
         vo_meas = measure_lufs(vo_path)
